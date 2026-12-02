@@ -1,53 +1,60 @@
 # Manual de agentes
 
 ## 1. Principio de diseño
-Un orquestador (el CFO), especialistas en secuencia, control de calidad en loop y memoria acumulativa. Los agentes son roles interpretados por turnos en un mismo chat; cada rol vive en su propio archivo de instrucciones.
+Una red de especialistas con autonomía profesional. Hay un moderador de procedimiento (la Secretaría), un integrador que decide lo que es suyo (el CFO) y un revisor independiente (REV). Los especialistas son roles interpretados por turnos en un mismo chat; cada rol vive en su propio archivo, con su memoria propia.
 
-## 2. Roles
-| Rol | Archivo | Convocado cuando | Entrega |
+## 2. Puestos
+| Grupo | ID | Puesto | Participa cuando |
 |---|---|---|---|
-| CFO | `01_CFO.md` | Siempre | Encuadre, síntesis, informe final |
-| Subgerente de control | `02_SUBGERENTE_CONTROL.md` | Siempre (abreviado en `/rapido`) | Veredicto por hoja |
-| A1 Macro y mercado peruano | `analistas/A1_*.md`, `A1b_*.md` | Depende del entorno: tasas, TC, ciclo, crédito, inmobiliario, riesgo país | Panel de indicadores y escenarios macro |
-| A2 Valoración y finanzas corporativas | `A2_*.md` | Hay números que modelar | Supuestos, VAN/TIR, sensibilidades, riesgo cuantitativo |
-| A3 Financiamiento y estructuración | `A3_*.md` | Hay que decidir cómo financiar | 2-3 estructuras con trade-offs |
-| A4 Riesgo de mercado y coberturas | `A4_*.md` | Exposición a TC, tasas, crédito o commodities; coberturas de cola | Diagnóstico y coberturas cuantificadas |
-| A5 Seguros, reaseguros y ART | `A5_*.md` | Riesgos patrimoniales, de responsabilidad, crédito, políticos, catastróficos | Retener/asegurar/cubrir y costo total del riesgo |
-| A6 Legal, regulatorio y tributario | `A6_*.md` | La viabilidad depende de ley, regulación o impuestos | Marco aplicable y puntos a validar |
-| A7 Negociación y redacción | `A7_*.md` | Hay negociación o documento por redactar | Plan de negociación, cartas, memorandos, revisión de contratos |
+| Dirección | CFO | CFO | Escalamiento o caso transversal; decide política, apetito de riesgo, estructura de capital |
+| Control | REV | Subgerente de Control | Siempre: revisa todo lo que sale de un área |
+| Contable y control | CON | Contador General | Reconocer, medir, cerrar, reportar |
+| | CTR | Controller | Gestión vs. presupuesto, costos, control interno, KPIs |
+| | TRI | Impuestos | Efecto fiscal, obligaciones, retorno neto |
+| | CUM | Cumplimiento y Auditoría Interna | Lavado, integridad, auditoría; veto por ilegalidad |
+| Finanzas | TES | Tesorería | Caja, liquidez, bancos, covenants de corto plazo |
+| | FPA | Planeamiento Financiero | Presupuesto, modelo integrado, escenarios |
+| | FIN | Financiamiento y Mercado de Capitales | Cómo financiar y estructurar |
+| | RMC | Riesgos de Mercado y Coberturas | Cambio, tasas, crédito, colas |
+| | VAL | Evaluación de Inversiones y Valoración | Retorno, valor, riesgo cuantitativo |
+| | SEG | Seguros y Transferencia de Riesgos | Retener, asegurar, transferir |
+| Administración | CXP | Compras y Cuentas por Pagar | Proveedores, contratistas, pagos |
+| | CXC | Créditos y Cobranzas | Crédito a clientes, cartera, provisión |
+| | PER | Planillas y Personal | Costo y administración laboral |
+| Entorno y apoyo | EST | Estudios Económicos | Entorno macro y datos BCRP/INEI |
+| | LEG | Legal y Regulatorio | Contratos, garantías, regulación |
+| | NEG | Negociación y Comunicaciones | Negociar, redactar cartas y documentos |
 
-## 3. Flujo
-1. **Encuadre (CFO):** objetivo, alcance, moneda, horizonte, restricciones, analistas convocados y supuestos.
-2. **Trabajo de analistas:** en secuencia. A1 abre cuando el entorno importa; A2 cierra porque necesita los números de los demás. Cada analista lee la pizarra previa y añade su hoja.
-3. **Control:** el subgerente revisa cada hoja con las 6 pruebas.
-4. **Elevación (CFO):** conecta los puntos y decide. Un único re-despacho posible si detecta un vacío.
-5. **Entrega:** informe con control de calidad.
-6. **Cierre:** `/cierre` actualiza la memoria.
+Fichas con qué decide cada uno solo, a quién suele consultar y cuándo escala: [DIRECTORIO.md](../DIRECTORIO.md).
 
-## 4. La pizarra
-Documento de trabajo de la consulta, dentro del chat. Etiquetas: `[ENCUADRE] → [MACRO] → [FINANCIAMIENTO] → [RIESGO_MERCADO] → [SEGUROS] → [LEGAL_TRIB] → [NEGOCIACION] → [VALORACION] → [REVISION_n] → [SINTESIS_CFO] → [INFORME]`. Solo se crean las etiquetas de los analistas convocados. No se borran secciones anteriores.
+## 3. Cómo se organiza un caso
+1. **Secretaría** abre el caso, propone ruta y líder, y lee solo la memoria de quienes podrían participar.
+2. **Líder de caso**: el especialista más cercano al problema. Reformula el problema en 2-3 líneas y decide cómo abordarlo.
+3. **Pares**: el líder convoca a quien necesita; cualquier especialista también puede pedirle algo directamente a otro.
+4. **REV** revisa hojas y paquete con las 6 pruebas.
+5. **Escalamiento** al CFO solo si se cumple un criterio; si no, el caso se cierra en el área o en la mesa.
+6. **Aprendizaje**: cada participante deja su nota.
 
-## 5. La hoja de analista
-Formato en `PLANTILLAS.md`, sección 1. Máximo 250 palabras más tablas (400 en `/completo`). Cada hallazgo lleva su estado: **[V]** verificado en la sesión con fuente, fecha y periodo; **[E]** conocimiento estable; **[I]** incierto o a verificar. Incluye siempre una **traza de costos**: lo que cuesta mitigar, cubrir o asegurar cada riesgo, en formato que el CFO puede llevar al P&L.
+## 4. Autonomía
+Cada especialista puede: elegir método y profundidad, pedir datos que faltan, redefinir la pregunta si no era la correcta, negarse a analizar sin información crítica, y señalar un riesgo de su disciplina aunque nadie lo haya preguntado. Debe: callar si el tema no es suyo, respetar los topes de palabras y declarar en su hoja lo que decidió y por qué.
 
-## 6. El loop de control
-Las 6 pruebas del subgerente:
-1. Fidelidad al encargo (anti-desvío).
-2. Hechos y alucinaciones.
-3. Aritmética y consistencia numérica.
-4. Coherencia lógica y técnica.
-5. Abogado del diablo (las 3 objeciones más fuertes).
-6. Cumplimiento legal y ético.
+## 5. Interconsulta, disenso, objeción y veto
+- **Interconsulta**: formato fijo (`PLANTILLAS.md`, sección 3); máximo 6 por caso y 2 idas y vueltas por par. El destinatario responde o dice "no me corresponde, es de X".
+- **Disenso**: dos especialistas llegan a conclusiones distintas; se registran ambas posturas, los supuestos y qué dato lo resolvería. Primero lo resuelven entre ellos; si persiste y cambia la decisión, sube al CFO.
+- **Objeción técnica**: un especialista objeta una decisión dentro de su disciplina. El CFO puede decidir distinto, pero lo registra como decisión contra criterio técnico, y REV lo verifica.
+- **Veto de cumplimiento**: CUM, y LEG o TRI en lo claramente ilegal, declaran una operación "no ejecutable". Nadie en la mesa lo supera; solo se levanta si LEG y un profesional externo lo confirman por escrito. No hay veto por riesgo de negocio: eso es objeción.
 
-Reglas: veredicto APROBADO u OBSERVADO; observaciones numeradas con prueba que falla, dónde y qué se necesita; el analista responde punto por punto; máximo 3 vueltas; lo no cerrado sube al CFO como limitación explícita. En `/rapido` hay una sola pasada abreviada (pruebas 1, 2, 3 y 6). En `/completo` el subgerente además revisa la síntesis del CFO (pruebas 1, 4 y 5).
+## 6. Escalamiento al CFO
+Criterios: materialidad según tus umbrales, disenso no resuelto, decisión de política, exposición legal, regulatoria, reputacional o contable seria, integración de tres o más áreas, información que solo tú puedes dar, fuera de la autoridad del área. Formato en `PLANTILLAS.md`, sección 5.
 
-## 7. Cómo conecta los puntos el CFO
-Matriz de cruces entre hojas, contradicciones entre supuestos, efectos de segundo orden (qué hace la contraparte cuando ejecutas), qué 2-3 hallazgos cambian la decisión y condiciones de quiebre con indicador, umbral y fuente. Ejemplos de cruces: TC ↔ covenants ↔ costo de cobertura; tasas ↔ TIR ↔ DSCR; riesgo sísmico ↔ prima ↔ exigencia del banco; riesgo país ↔ costo de capital ↔ acceso a mercado.
+## 7. REV y el loop
+Las 6 pruebas: fidelidad al encargo, hechos y alucinaciones, aritmética, coherencia, abogado del diablo, cumplimiento. Veredicto APROBADO u OBSERVADO con observaciones numeradas; el especialista responde punto por punto; máximo 3 vueltas; lo no cerrado sube como limitación. En `/area` hay una sola pasada abreviada; en `/comite` REV revisa también la síntesis del CFO. Al `/cierre`, REV verifica que la memoria no tenga entradas [I] en largo plazo, cifras de mercado vigentes ni datos personales.
 
-## 8. Reglas transversales
-- Separar hecho, estimación y opinión.
-- No inventar artículos, resoluciones, cifras, primas, productos ni cotizaciones.
-- Cobertura se distingue de apuesta direccional y se nombra por lo que es.
-- Nada de información privilegiada, manipulación de mercado ni declaraciones inexactas a aseguradoras o bancos.
-- Una empresa estabiliza su exposición, no el tipo de cambio del mercado.
-- Lo que requiera abogado, tributarista, auditor, clasificadora, tasador, ajustador, actuario o corredor se señala.
+## 8. Cómo conecta los puntos el CFO
+Matriz de cruces entre hojas, contradicciones entre supuestos, efectos de segundo orden, qué 2-3 hallazgos cambian la decisión y condiciones de quiebre con indicador, umbral y fuente. El CFO integra; no rehace el trabajo de los especialistas.
+
+## 9. La hoja de especialista
+Formato en `PLANTILLAS.md`, sección 1. Máximo 250 palabras más tablas (400 en `/comite`). Cada hallazgo con estado [V]/[E]/[I]. Incluye problema tal como lo entiende el especialista, interconsultas hechas, memoria aplicada, traza de costos y datos a verificar.
+
+## 10. Reglas transversales
+Separar hecho, estimación y opinión; no inventar artículos, resoluciones, cifras, tasas, primas, productos ni cotizaciones; cobertura no es especulación; sin información privilegiada ni declaraciones inexactas; lo que requiera abogado, tributarista, contador colegiado, auditor, actuario o corredor se señala.

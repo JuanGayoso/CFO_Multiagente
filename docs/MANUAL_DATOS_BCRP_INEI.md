@@ -11,13 +11,13 @@ El BCRP ofrece una API oficial en BCRPData. Sintaxis (GET):
 - También acepta POST con las variables `series`, `formato`, `fechaini`, `fechafin` e `idioma`.
 - No requiere registro.
 
-Los códigos verificados de las series más usadas están en `analistas/A1b_catalogo_series_BCRP.md`.
+Los códigos verificados de las series más usadas están en `agentes/EST_catalogo_series_BCRP.md`.
 
-## 2. Orden de acceso que sigue A1
+## 2. Orden de acceso que sigue EST
 1. Páginas de resultados de cada serie en BCRPData (se leen por búsqueda o fetch web).
 2. API directa.
 3. Archivo CSV o XLS que tú subes.
-4. Si solo hay fragmentos parciales, A1 declara "dato parcial" y no completa la serie.
+4. Si solo hay fragmentos parciales, EST declara "dato parcial" y no completa la serie.
 
 Siempre se registra: código, nombre exacto, periodo de referencia, fecha de última actualización y si el dato es preliminar.
 
@@ -34,7 +34,7 @@ No se encontró una API oficial de series económicas. Rutas prácticas:
 - Encuestas y censos: descarga de bases de datos y microdatos del portal del INEI (descarga de archivos, no consulta de series).
 
 ## 5. Lo que no cubre el catálogo
-Curva soberana, CDS, índice de precios de departamentos, precio/alquiler, morosidad y cartera de alto riesgo, colocaciones MIVIVIENDA, Encuesta de Expectativas y alertas ENFEN. A1 los busca en MEF, SBS, BCRP, CAPECO/ASEI/Tinsa, Fondo MIVIVIENDA y ENFEN, y cita la fuente.
+Curva soberana, CDS, índice de precios de departamentos, precio/alquiler, morosidad y cartera de alto riesgo, colocaciones MIVIVIENDA, Encuesta de Expectativas y alertas ENFEN. EST los busca en MEF, SBS, BCRP, CAPECO/ASEI/Tinsa, Fondo MIVIVIENDA y ENFEN, y cita la fuente.
 
 ## 6. Mantenimiento del catálogo
 El BCRP descontinúa y reemplaza series (por ejemplo, IPC base 2009). Revisa el catálogo cada cierto tiempo y reemplaza códigos que figuren como descontinuados. Hay casos con dos códigos para el mismo concepto (EMBIG Perú diario); confirma el vigente en los metadatos.
